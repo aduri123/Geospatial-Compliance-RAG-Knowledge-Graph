@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geo-Compliance (Simple)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card{border:1px solid #e5e7eb;border-radius:14px;background:#fff}
+    .btn{border-radius:12px;padding:.75rem 1rem;font-weight:600}
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <div class="mx-auto max-w-6xl p-6">
+    <header class="mb-6">
+      <h1 class="text-2xl font-semibold">
+        Geospatial Compliance — 
+        <span class="text-slate-700">RAG</span> + 
+        <span class="text-slate-700">Knowledge Graph</span>
+      </h1>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- LEFT: compact form -->
+      <section class="card p-5">
+        <h2 class="text-base font-semibold">Inputs</h2>
+        <div class="mt-4 space-y-4">
+          <label class="block">
+            <span class="text-xs text-slate-600">PARCEL ID</span>
+            <input class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" value="202A-1156" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-600">ZONING LAYER</span>
+            <input class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" value="/Zoning/Zones_B1" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-600">RULES</span>
+            <input class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" value="Setbacks, Height, FAR" />
+          </label>
+          <div class="flex gap-2 flex-wrap">
+            <label class="px-3 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer">
+              Attach rule PDF<input type="file" class="hidden" />
+            </label>
+            <button class="px-3 py-2 rounded-lg border border-slate-300 text-sm">Use map selection</button>
+          </div>
+          <button class="btn w-full bg-indigo-600 text-white">Run Compliance Check</button>
+        </div>
+
+        <div class="mt-5">
+          <h3 class="text-xs font-semibold text-slate-700">Safety</h3>
+          <ul class="mt-2 text-xs text-slate-600 list-disc ml-5">
+            <li>Standards-based REST only</li>
+            <li>Least-privilege, read-only tokens</li>
+            <li>Source- & time-stamped outputs</li>
+            <li>Bilingual natural-language queries</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT: ultra-simple flow (3 boxes) -->
+      <section class="space-y-3">
+        <div class="card p-4">
+          <div class="text-sm font-semibold">Flow</div>
+          <ol class="mt-3 space-y-3 text-sm text-slate-700">
+            <li class="card p-3">
+              <div class="font-medium">1) RAG — Rule PDF</div>
+              <div class="text-xs text-slate-600">
+                Chunk & embed the attached bylaw/codebook; retrieve clauses for 
+                <em>Setbacks, Height, FAR</em>.
+              </div>
+            </li>
+            <div class="text-center text-slate-400">▼</div>
+            <li class="card p-3">
+              <div class="font-medium">2) ArcGIS REST — Spatial Checks</div>
+              <div class="text-xs text-slate-600">
+                Evaluate parcel geometry vs. <code>/Zoning/Zones_B1</code> 
+                (buffers, intersections, measures).
+              </div>
+            </li>
+            <div class="text-center text-slate-400">▼</div>
+            <li class="card p-3">
+              <div class="font-medium">3) Knowledge Graph — Evidence & Output</div>
+              <div class="text-xs text-slate-600">
+                Store <strong>Parcel → Clause → Result → Evidence</strong>. 
+                Produce PASS/WARN/FAIL & (if PASS) draft permit/work order.
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card p-4">
+          <div class="text-sm font-semibold">Outputs</div>
+          <ul class="mt-2 text-sm text-slate-700 list-disc ml-5">
+            <li>Compliance Report: <span class="font-medium">PASS / WARN / FAIL</span></li>
+            <li>Draft Permit / Work Order (when compliant)</li>
+            <li>Evidence Log saved in ArcGIS Knowledge Graph</li>
+            <li>Mini Audit Log (MCP): immutable, time-stamped</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
